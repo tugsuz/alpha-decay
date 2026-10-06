@@ -590,7 +590,8 @@ comes a median four years after the paper's sample ends, so the reference bin si
 mostly inside the post-sample window, and the earlier bins show the in-sample level
 against it. Standard errors are clustered by signal and by month; when the two-way
 matrix is not positive semi-definite the within-cell term is not subtracted, which is
-conservative, and the table says where that happened. The pooled two-way fixed effects
+conservative, and the table says where that happened (the eigenvalue-clipped
+alternative is kept in the csv). The pooled two-way fixed effects
 bins on the same sample and controls are shown beside the Sun-Abraham bins.
 
 ```{python}
@@ -1704,7 +1705,11 @@ replaces post with event-time bins, the five years before publication being the
 reference. Standard errors are clustered by characteristic and by year. The two-way
 covariance of @cameron2011 is not positive semi-definite in general, and for the binned
 specification here it was not; where that happens the within-cell term is not
-subtracted, which is conservative, and the output records it.
+subtracted, which is conservative, and the output records it. An earlier draft set the
+negative eigenvalues of the matrix to zero instead. That moved the standard error of the
+same coefficient by a factor of four depending on how many nuisance columns the matrix
+carried, so the rule was changed, after the first results had been seen, and
+`output/stage1_eventtime.csv` keeps both standard errors so the two can be compared.
 
 Permutation importance in a linear model is about $2\beta\,\mathrm{Cov}(y - \text{rest}, x)$
 on the test rows. It rises when the model leans harder on the characteristic and when the

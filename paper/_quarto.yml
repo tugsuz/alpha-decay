@@ -62,6 +62,9 @@ format:
     colorlinks: true
     fig-width: 6.5
     fig-height: 3.8
+    # Figures are placed where they are written. Floating them let LaTeX add a figure
+    # to a page that a longtable had already filled, and the figure ran off the page.
+    fig-pos: H
     code-line-numbers: false
     code-overflow: wrap        # a long source line must wrap, not run off the page
     callout-icon: false

@@ -12,3 +12,11 @@ abstract: |
   only with signals not yet published puts it at zero, so the design does not separate
   arbitrage from selection in this universe. We rebuild two of the input series from security-level
   CRSP data to check the dataset.
+
+# The course version follows the ECN 791 term-paper format: 12 point, one-inch margins,
+# at most twenty pages including tables and references.
+format:
+  pdf:
+    fontsize: 12pt
+    geometry:
+      - margin=1in
