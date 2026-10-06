@@ -47,9 +47,11 @@ has only the event-time columns; with one row per unit-period the two-way cluste
 covariance of Cameron, Gelbach and Miller (2011) is V_unit + V_time - V_robust. That
 matrix is not positive semi-definite in general; when it is not, the subtracted term is
 dropped, which counts the within-cell variance twice and is conservative, and the
-output says so. (Setting negative eigenvalues to zero, the other common fix, gave
+output says so. Setting negative eigenvalues to zero, the other common fix, gave
 different standard errors for the same coefficient depending on how many nuisance
-parameters the matrix carried, which is why it is not used.)
+parameters the matrix carried, which is why it is not used; the rule was changed after
+the first results were seen, so the eigenvalue-clipped standard error is kept beside the
+one used (se_eigclip) for anyone who wants to compare.
 --------------------------------------------------------------------------------------
 """
 
@@ -87,8 +89,9 @@ def two_way_cluster_cov(Xd: np.ndarray, u: np.ndarray, c_unit: np.ndarray,
     transformed), residuals u. k_total counts the absorbed effects in the degrees of
     freedom correction. The two-way matrix V_unit + V_time - V_both is not positive
     semi-definite in general; when it is not, the third term is dropped, which counts
-    the within-cell variance twice and so is conservative. Returns the matrix and a flag
-    saying whether that happened."""
+    the within-cell variance twice and so is conservative. Returns the matrix, a flag
+    saying whether that happened, and the alternative that sets the negative eigenvalues
+    of the two-way matrix to zero, kept so the two can be compared."""
     n = len(u)
     XtX_inv = np.linalg.pinv(Xd.T @ Xd)
     S = Xd * u[:, None]
@@ -103,11 +106,12 @@ def two_way_cluster_cov(Xd: np.ndarray, u: np.ndarray, c_unit: np.ndarray,
     M_two = meat(c_unit) + meat(c_time)
     V_two = XtX_inv @ M_two @ XtX_inv
     V = V_two - XtX_inv @ meat(c_both) @ XtX_inv
-    w = np.linalg.eigvalsh((V + V.T) / 2)
+    w, Q = np.linalg.eigh((V + V.T) / 2)
     conservative = int(w.min() < -1e-12 * max(abs(w).max(), 1e-300))
+    V_clip = Q @ np.diag(np.maximum(w, 0)) @ Q.T if conservative else V
     if conservative:
         V = V_two
-    return V, conservative
+    return V, conservative, V_clip
 
 
 def two_way_fe(df: pd.DataFrame, yvar: str, xvars: Sequence[str],
@@ -123,12 +127,14 @@ def two_way_fe(df: pd.DataFrame, yvar: str, xvars: Sequence[str],
     beta = np.linalg.pinv(Xd.T @ Xd) @ (Xd.T @ yd)
     u = yd - Xd @ beta
     k_total = Xd.shape[1] + cu.max() + ct.max() + 1
-    V, conservative = two_way_cluster_cov(Xd, u, cu, ct, k_total)
+    V, conservative, V_clip = two_way_cluster_cov(Xd, u, cu, ct, k_total)
     se = np.sqrt(np.maximum(np.diag(V), 0))
+    se_clip = np.sqrt(np.maximum(np.diag(V_clip), 0))
     return pd.DataFrame({"term": list(xvars), "coef": beta, "se": se,
                          "t": beta / np.where(se > 0, se, np.nan), "n": len(d),
                          "clusters_unit": cu.max() + 1, "clusters_time": ct.max() + 1,
-                         "conservative_cov": conservative})
+                         "conservative_cov": conservative,
+                         "se_eigclip": se_clip, "t_eigclip": beta / np.where(se_clip > 0, se_clip, np.nan)})
 
 
 # ---- Sun and Abraham ----------------------------------------------------------------
@@ -241,11 +247,12 @@ def sun_abraham(df: pd.DataFrame, outcome: str, bins: Sequence[Tuple[int, int, s
     beta = np.linalg.pinv(Dd.T @ Dd) @ (Dd.T @ yd)
     u = yd - Dd @ beta
     k_total = Dd.shape[1] + cu.max() + ct.max() + 1
-    V, conservative = two_way_cluster_cov(Dd, u, cu, ct, k_total)
+    V, conservative, V_clip = two_way_cluster_cov(Dd, u, cu, ct, k_total)
 
     table = iw_aggregate(beta, V, names, counts)
     order = [name for _, _, name in bins if name in table.index]
     table = table.loc[order]
+    table["se_eigclip"] = iw_aggregate(beta, V_clip, names, counts).loc[order, "se"]
 
     # one post number: weights over every post cell, full covariance
     post_names = [nm for nm in names if any(lo >= 0 and nm[1] == b for lo, _, b in bins)]
@@ -255,7 +262,8 @@ def sun_abraham(df: pd.DataFrame, outcome: str, bins: Sequence[Tuple[int, int, s
     post_coef = float(w @ beta[idx])
     post_se = float(np.sqrt(max(w @ V[np.ix_(idx, idx)] @ w, 0)))
     post = pd.Series({"coef": post_coef, "se": post_se,
-                      "t": post_coef / post_se if post_se > 0 else np.nan, "n_obs": int(sum(counts[nm] for nm in post_names))})
+                      "t": post_coef / post_se if post_se > 0 else np.nan, "n_obs": int(sum(counts[nm] for nm in post_names)),
+                      "se_eigclip": float(np.sqrt(max(w @ V_clip[np.ix_(idx, idx)] @ w, 0)))})
 
     # joint test that the pre-treatment bins (other than the reference) are zero
     pre_bins = [b for lo, hi, b in bins if hi < 0 and b != reference and b in table.index]

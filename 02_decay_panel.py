@@ -221,8 +221,10 @@ def sun_abraham_table(long: pd.DataFrame) -> pd.DataFrame:
                     "conservative_cov": r["conservative_cov"]}
             for b, row in r["bins"].iterrows():
                 rows.append(dict(meta, term=b, coef=row["coef"], se=row["se"], t=row["t"],
+                                 se_eigclip=row["se_eigclip"],
                                  n_cohorts_in_bin=row["n_cohorts"], n_obs_in_bin=row["n_obs"]))
             rows.append(dict(meta, term="post", coef=r["post"]["coef"], se=r["post"]["se"], t=r["post"]["t"],
+                             se_eigclip=r["post"]["se_eigclip"],
                              n_obs_in_bin=r["post"]["n_obs"], wald_pre_stat=r["pre_wald"]["stat"],
                              wald_pre_df=r["pre_wald"]["df"], wald_pre_p=r["pre_wald"]["p"]))
             print(f"  cutoff {cutoff} {'two-way FE' if pooled else 'Sun-Abraham'}: post "

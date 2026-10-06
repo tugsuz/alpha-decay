@@ -190,9 +190,11 @@ def main():
                             "conservative_cov": r["conservative_cov"]}
                     for b, row in r["bins"].iterrows():
                         sa_rows.append(dict(meta, term=b, coef=row["coef"], se=row["se"], t=row["t"],
+                                            se_eigclip=row["se_eigclip"],
                                             n_cohorts_in_bin=row["n_cohorts"], n_obs_in_bin=row["n_obs"]))
                     sa_rows.append(dict(meta, term="post", coef=r["post"]["coef"], se=r["post"]["se"],
-                                        t=r["post"]["t"], n_obs_in_bin=r["post"]["n_obs"],
+                                        t=r["post"]["t"], se_eigclip=r["post"]["se_eigclip"],
+                                        n_obs_in_bin=r["post"]["n_obs"],
                                         wald_pre_stat=r["pre_wald"]["stat"], wald_pre_df=r["pre_wald"]["df"],
                                         wald_pre_p=r["pre_wald"]["p"]))
                     if pooled:
@@ -204,7 +206,8 @@ def main():
                         sub = sub[~sub["characteristic"].isin(first_e[first_e >= 0].index)]
                         st = two_way_fe(sub, yvar, ["post"]).iloc[0]
                         sa_rows.append(dict(meta, estimator="twfe_static", term="post", coef=st["coef"],
-                                            se=st["se"], t=st["t"], n_obs_in_bin=int(st["n"]),
+                                            se=st["se"], t=st["t"], se_eigclip=st["se_eigclip"],
+                                            n_obs_in_bin=int(st["n"]),
                                             conservative_cov=int(st["conservative_cov"])))
     sa = pd.DataFrame(sa_rows)
     sa.to_csv(OUT / "stage1_sunabraham.csv", index=False)
