@@ -62,21 +62,21 @@ def pct(x, d=0):
 
 A cross-sectional return predictor is a rule: sort stocks on a characteristic, buy one
 end of the sort and sell the other. Several hundred such rules have been published since
-@banz1981. This paper asks what happens to one after the paper that documents it appears.
+the 1980s. This paper asks what happens to one after the paper that documents it appears.
 
 The question matters to anyone who allocates capital to a published signal. The value of
 a strategy is the return it will earn from now on, net of costs, times the capital it can
 carry. Publication changes that return. The recipe becomes common knowledge, capital
 arrives, and the edge shrinks until what is left no longer pays for the trading it takes
-to collect it [@grossman1980; @shleifer1997]. How much the edge shrinks, how fast, and
+to collect it [@grossman1980]. How much the edge shrinks, how fast, and
 whether it stops at zero or at a floor are the three numbers an allocator needs before
 deciding how much to put on a strategy and how long to keep it. We measure the first
 across the whole published universe and take a step toward the second.
 
 The word "decay" has two meanings and we use only one of them. On a trading desk, alpha
 decay is the speed at which a signal's forecast loses power after it is computed. It is
-measured in hours or days and it is an input to how aggressively the signal is traded
-[@garleanu2013]. The decay in this paper runs on a slower clock. It is the decline in a
+measured in hours or days and it is an input to how aggressively the signal is traded.
+The decay in this paper runs on a slower clock. It is the decline in a
 strategy's average monthly return over the years after the strategy becomes public. The
 two share a mechanism. A short-horizon signal loses its edge within a day because other
 traders act on the same information quickly; a published monthly signal loses its edge
@@ -289,7 +289,7 @@ $$
 \qquad \bar z_i = \frac{1}{T_i}\sum_{t \in \mathcal{T}_i} z_{it} .
 $$
 
-By the Frisch-Waugh-Lovell theorem [@frisch1933; @lovell1963] a regression of
+By the Frisch-Waugh-Lovell theorem a regression of
 $\tilde r$ on $\tilde D$ returns the same $\hat\beta$ as the regression with
 `{python} N_PANEL` signal dummies. The coefficients are identified from variation over
 time within a signal.
@@ -300,7 +300,7 @@ Two long-short portfolios in the same month are not independent draws. They are 
 from the same stocks in the same market, and a month in which value and momentum both do
 badly moves many of them together. We cluster by date, which allows arbitrary correlation
 within a month. Clustering by signal would allow arbitrary correlation within a signal
-over time, which is the wrong axis here [@petersen2009]. With
+over time, which is the wrong axis here. With
 `{python} f"{N_DATES:,}"` months the cluster count is large enough for the asymptotics
 to be reliable.
 
@@ -532,9 +532,8 @@ post-sample decline is not, and the difference between them is too imprecise to 
 
 A second limitation concerns calendar time. Publication years in this universe cluster
 between the early 1990s and the mid-2010s, so for most signals "after publication" also
-means "after about 2001". @chordia2014 document a decline in anomaly returns across the
-board after decimalization, with growth in hedge fund assets, short interest and turnover
-as the drivers. A specification with calendar-time fixed effects separates the two,
+means "after about 2001", and anomaly returns fell across the board after decimalization,
+as hedge fund assets, short interest and turnover grew. A specification with calendar-time fixed effects separates the two,
 and with staggered publication dates it is identified from the timing differences across
 signals. The next subsection runs it, with an estimator built for staggered dates.
 
@@ -677,7 +676,7 @@ subscription. This section reads the committed result files and needs nothing.
 
 At each formation month $m$ the cross-section is sorted on the signal and cut into
 $n = 1/q$ buckets, where $q$ comes from `SignalDoc`: $q = 0.5$ for `Size`, because
-@banz1981 splits the market in two, and $q = 0.1$ for `Mom12m`. For a bucket $B_m$ and a
+the original Size paper splits the market in two, and $q = 0.1$ for `Mom12m`. For a bucket $B_m$ and a
 horizon $h$,
 
 $$
@@ -693,7 +692,7 @@ weighting, and $s = \pm 1$ the sign from `SignalDoc`. For `Size` the sign is $-1
 anomaly is small minus big, and reversing it produces a significant result with the
 wrong label.
 
-`Portfolio Period` is a holding period with overlapping cohorts [@jegadeesh1993]. The
+`Portfolio Period` is a holding period with overlapping cohorts. The
 return booked in calendar month $c$ averages the cohorts formed at $c-1, \dots, c-H$,
 
 $$
@@ -864,13 +863,12 @@ r_2008_12, r_2009_03 = rank_of(2008, 12), rank_of(2009, 3)
 
 All eight fall between 1931 and 1943, in the momentum crashes and rebounds of the
 Depression and the war years, when past losers surge and the extreme deciles turn over
-violently [@daniel2016]. September 1939 is the rebound at the outbreak of war, and the
+violently. September 1939 is the rebound at the outbreak of war, and the
 1932 and 1933 months are the largest momentum reversals on record. The post-war crash
 months rank lower: December 2008 is `{python} r_2008_12`th by absolute gap and March 2009
 is `{python} r_2009_03`th. In months like these a single imputed price, or one stock that
 delists inside a holding period, moves a bucket mean by percentage points, and two
-implementations of a decile sort part company. @shumway1997 is the classic statement of
-how much the treatment of disappearing stocks matters.
+implementations of a decile sort part company.
 
 We tried no screen variants. The remaining `{python} f"{abs(mg):.3f}"` percent a month
 could be closed by searching filter combinations until the rebuilt series matched the
@@ -882,7 +880,7 @@ reproduces to within sampling error.
 
 `SignalDoc` defines `Mom12m` over "months t-12 and t-1". Month $t$ is excluded, which is
 the $k = 1$ in @eq-mom. Our first implementation used $m-11,\dots,m$, which pulls
-short-term reversal [@jegadeesh1990] into a momentum signal. Last month's return is
+short-term reversal into a momentum signal. Last month's return is
 negatively autocorrelated, so including it adds an effect of the opposite sign.
 
 ```{python}
@@ -985,8 +983,8 @@ Nothing comes from outside the two input files.
 
 Two benchmarks fit nothing: a forecast of zero, and the signal's own historical mean
 return. Against them we fit a linear regression, an elastic net, gradient boosted trees
-and a neural network with one hidden layer of 16 units, all in scikit-learn
-[@pedregosa2011]. The design follows @gu2020: an expanding window with one refit per
+and a neural network with one hidden layer of 16 units, all in scikit-learn. The
+design follows @gu2020: an expanding window with one refit per
 calendar year, test years 1995 to 2024; hyperparameters chosen on the last eight years
 of each training sample, after which the model is refit on the whole sample; and
 out-of-sample $R^2$ measured against a zero forecast. Time is kept by the target
@@ -1004,8 +1002,8 @@ tuning grids are small on purpose: nine settings for the elastic net, four for t
 with the number of trees chosen on the validation sample, two for the network with
 three random restarts averaged. Every setting tried is in `output/ml_tuning.csv`,
 `{python} len(tuning)` rows in all. Forecast accuracy is compared with the
-@diebold1995 test on the monthly average loss differential across signals, with a
-@newey1987 variance at twelve lags.
+Diebold-Mariano test on the monthly average loss differential across signals, with a
+Newey-West variance at twelve lags.
 
 ## Results
 
@@ -1365,7 +1363,7 @@ The second concerns trading costs, and is described with the portfolios below.
 
 The models are those of @gu2020, in the same spirit of small grids: a Huber regression
 on all features, an elastic net, principal-component and partial-least-squares
-regressions, gradient boosted trees [@ke2017], and feed-forward networks with one, two
+regressions, gradient boosted trees in LightGBM, and feed-forward networks with one, two
 and three hidden layers of 32, 16 and 8 units, each an average over five seeds. The trees
 are fitted twice, once with squared loss and once with a Huber loss, because the two
 disagree in a way the reader should see: the Huber-loss trees centre their forecasts
@@ -1531,7 +1529,7 @@ after 2001 for stocks above the NYSE 20th size percentile, and the estimate is n
 floored at zero, which pushes its mean up. The cost measure in this section is therefore
 the month's mean closing quoted spread from the CRSP daily file,
 $(\text{ask} - \text{bid}) / \text{midpoint}$ on days with a positive quote, which
-@chung2014 show tracks TAQ effective spreads closely; for liquid stocks it is itself an
+tracks TAQ effective spreads closely; for liquid stocks it is itself an
 upper bound, since trades print inside the quote. A quoted spread exists for
 `{python} f"{100*quoted_cov_all:.1f}"` percent of the test stock-months (between
 `{python} f"{100*s1_sp['quoted_coverage'].min():.1f}"` and
@@ -1541,7 +1539,7 @@ book; the Corwin-Schultz estimate fills the gap. Corwin-Schultz is also reported
 bound: for every size group outside nano it is above the quoted spread, by a factor of
 about ten at the mega-cap median, so the net Sharpe ratio under it is a conservative
 reading for a value-weighted book. In the nano group it is below the quoted spread, so
-it is not a bound there. The @abdi2017 estimate from daily high, low and close is a
+it is not a bound there. The Abdi-Ranaldo estimate from daily high, low and close is a
 third reading that needs no quotes.
 
 ```{python}
@@ -1703,7 +1701,7 @@ inside the test window. Importance enters in units of mean squared error scaled 
 $10^4$ and as a share of the year's total positive importance. A second specification
 replaces post with event-time bins, the five years before publication being the
 reference. Standard errors are clustered by characteristic and by year. The two-way
-covariance of @cameron2011 is not positive semi-definite in general, and for the binned
+clustered covariance is not positive semi-definite in general, and for the binned
 specification here it was not; where that happens the within-cell term is not
 subtracted, which is conservative, and the output records it. An earlier draft set the
 negative eigenvalues of the matrix to zero instead. That moved the standard error of the
@@ -1919,9 +1917,9 @@ wrong sign. @sec-sunabraham runs the @sun2021 estimator, which uses only not-yet
 signals as controls and absorbs the calendar-time decline with month effects, and it
 takes the post-publication coefficient to zero against the five years before publication.
 The price is the window: with no never-published signal the last decade of data has no
-control and drops out. A stacked regression with one clean window per cohort
-[@cengiz2019], and the @callaway2021 estimator with not-yet-published signals as
-controls, are the remaining checks.
+control and drops out. A stacked regression with one clean window per cohort, and the
+Callaway-Sant'Anna estimator with not-yet-published signals as controls, are the
+remaining checks.
 
 Regression discontinuity does not apply. It needs a running variable with a cutoff and
 units that cannot manipulate their position around it. Here the running variable would
@@ -1949,7 +1947,7 @@ r_t = \alpha_t + \varepsilon_t, \qquad
 \alpha_t = \phi_i + \rho_i(\alpha_{t-1} - \phi_i) + \eta_t ,
 $$
 
-estimated by the Kalman filter and maximum likelihood [@durbin2012], which returns the
+estimated by the Kalman filter and maximum likelihood, which returns the
 floor and the half-life $\ln 2 / (-\ln \rho_i)$ with standard errors from one
 estimation.
 
@@ -1966,7 +1964,7 @@ global factor data would turn the same hypothesis into a cross-country test, and
 
 - Re-run on the @mclean2016 97 to see whether the weaker channel separation is a
   composition effect.
-- The @callaway2021 estimator and a stacked regression beside the @sun2021 estimate of
+- The Callaway-Sant'Anna estimator and a stacked regression beside the @sun2021 estimate of
   @sec-sunabraham[, and of the event-time regression on importance in
   @sec-stage1]{.content-visible unless-profile="course"}.
 - Gross profitability as a third rebuilt signal; it needs Compustat and the CCM link.

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Mehmet Tuğsuz">
-<meta name="dcterms.date" content="2026-10-06">
+<meta name="dcterms.date" content="2026-10-14">
 
 <title>The Half-Life of a Market Edge</title>
 <style>
@@ -2316,7 +2316,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 6, 2026</p>
+      <p class="date">October 14, 2026</p>
     </div>
   </div>
   
@@ -2390,9 +2390,9 @@ window.Quarto = {
 </div>
 <section id="sec-intro" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
-<p>A cross-sectional return predictor is a rule: sort stocks on a characteristic, buy one end of the sort and sell the other. Several hundred such rules have been published since <span class="citation" data-cites="banz1981">Banz (<a href="#ref-banz1981" role="doc-biblioref">1981</a>)</span>. This paper asks what happens to one after the paper that documents it appears.</p>
-<p>The question matters to anyone who allocates capital to a published signal. The value of a strategy is the return it will earn from now on, net of costs, times the capital it can carry. Publication changes that return. The recipe becomes common knowledge, capital arrives, and the edge shrinks until what is left no longer pays for the trading it takes to collect it <span class="citation" data-cites="grossman1980 shleifer1997">(<a href="#ref-grossman1980" role="doc-biblioref">Grossman and Stiglitz 1980</a>; <a href="#ref-shleifer1997" role="doc-biblioref">Shleifer and Vishny 1997</a>)</span>. How much the edge shrinks, how fast, and whether it stops at zero or at a floor are the three numbers an allocator needs before deciding how much to put on a strategy and how long to keep it. We measure the first across the whole published universe and take a step toward the second.</p>
-<p>The word “decay” has two meanings and we use only one of them. On a trading desk, alpha decay is the speed at which a signal’s forecast loses power after it is computed. It is measured in hours or days and it is an input to how aggressively the signal is traded <span class="citation" data-cites="garleanu2013">(<a href="#ref-garleanu2013" role="doc-biblioref">Gârleanu and Pedersen 2013</a>)</span>. The decay in this paper runs on a slower clock. It is the decline in a strategy’s average monthly return over the years after the strategy becomes public. The two share a mechanism. A short-horizon signal loses its edge within a day because other traders act on the same information quickly; a published monthly signal loses its edge over years because capital takes years to arrive. Below, decay always means the second.</p>
+<p>A cross-sectional return predictor is a rule: sort stocks on a characteristic, buy one end of the sort and sell the other. Several hundred such rules have been published since the 1980s. This paper asks what happens to one after the paper that documents it appears.</p>
+<p>The question matters to anyone who allocates capital to a published signal. The value of a strategy is the return it will earn from now on, net of costs, times the capital it can carry. Publication changes that return. The recipe becomes common knowledge, capital arrives, and the edge shrinks until what is left no longer pays for the trading it takes to collect it <span class="citation" data-cites="grossman1980">(<a href="#ref-grossman1980" role="doc-biblioref">Grossman and Stiglitz 1980</a>)</span>. How much the edge shrinks, how fast, and whether it stops at zero or at a floor are the three numbers an allocator needs before deciding how much to put on a strategy and how long to keep it. We measure the first across the whole published universe and take a step toward the second.</p>
+<p>The word “decay” has two meanings and we use only one of them. On a trading desk, alpha decay is the speed at which a signal’s forecast loses power after it is computed. It is measured in hours or days and it is an input to how aggressively the signal is traded. The decay in this paper runs on a slower clock. It is the decline in a strategy’s average monthly return over the years after the strategy becomes public. The two share a mechanism. A short-horizon signal loses its edge within a day because other traders act on the same information quickly; a published monthly signal loses its edge over years because capital takes years to arrive. Below, decay always means the second.</p>
 <p>The same logic applies to signals found by machine learning. A model fitted to past returns is a published signal in everything but the journal. Once enough capital trades the same features through similar models, the return the model predicts is competed away in the same way. Published anomalies have one advantage as a laboratory: the date on which each became common knowledge is known, so the decay can be measured against it.</p>
 <p>What is known. <span class="citation" data-cites="mclean2016">McLean and Pontiff (<a href="#ref-mclean2016" role="doc-biblioref">2016</a>)</span> find, on 97 anomalies, that long-short returns are 26 percent lower after the original sample ends and 58 percent lower after publication, and they read the gap between those two numbers as the effect of publication itself. <span class="citation" data-cites="chen2023">Chen and Velikov (<a href="#ref-chen2023" role="doc-biblioref">2023</a>)</span> add trading costs and find that the average published anomaly earns about four basis points a month net after 2000. <span class="citation" data-cites="jacobs2020">Jacobs and Müller (<a href="#ref-jacobs2020" role="doc-biblioref">2020</a>)</span> find a reliable post-publication decline only in the United States. <span class="citation" data-cites="falck2022">Falck, Rej, and Thesmar (<a href="#ref-falck2022" role="doc-biblioref">2022</a>)</span> find that the year of publication alone explains a large share of how much a strategy’s Sharpe ratio falls out of sample.</p>
 <p>What this paper does. We re-measure post-publication decay on the <span class="citation" data-cites="chen2022">Chen and Zimmermann (<a href="#ref-chen2022" role="doc-biblioref">2022</a>)</span> universe, which covers 212 predictors through December 2024, about twice the McLean and Pontiff sample and a decade more data. Mean long-short returns fall 45 percent from the original sample window to the post-publication window, and the median signal loses 53 percent. We then test the restriction that separates the two explanations of the decline, arbitrage after publication and selection in the original sample, and we fail to reject it; an event study built for staggered publication dates puts the effect of publication itself, against the five years before it, at zero. The design does not identify the channel in this universe. We rebuild two of the input series from security-level CRSP data as a check on the dataset everything else rests on.</p>
@@ -2554,11 +2554,11 @@ r_{it} \;=\; \alpha_i \;+\; \beta_1 D^{\mathrm{post\text{-}sample}}_{it}
 \tilde z_{it} \;=\; z_{it} - \bar z_i ,
 \qquad \bar z_i = \frac{1}{T_i}\sum_{t \in \mathcal{T}_i} z_{it} .
 \]</span></p>
-<p>By the Frisch-Waugh-Lovell theorem <span class="citation" data-cites="frisch1933 lovell1963">(<a href="#ref-frisch1933" role="doc-biblioref">Frisch and Waugh 1933</a>; <a href="#ref-lovell1963" role="doc-biblioref">Lovell 1963</a>)</span> a regression of <span class="math inline">\(\tilde r\)</span> on <span class="math inline">\(\tilde D\)</span> returns the same <span class="math inline">\(\hat\beta\)</span> as the regression with 212 signal dummies. The coefficients are identified from variation over time within a signal.</p>
+<p>By the Frisch-Waugh-Lovell theorem a regression of <span class="math inline">\(\tilde r\)</span> on <span class="math inline">\(\tilde D\)</span> returns the same <span class="math inline">\(\hat\beta\)</span> as the regression with 212 signal dummies. The coefficients are identified from variation over time within a signal.</p>
 </section>
 <section id="clustering-by-date" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="clustering-by-date"><span class="header-section-number">3.3</span> Clustering by date</h2>
-<p>Two long-short portfolios in the same month are not independent draws. They are built from the same stocks in the same market, and a month in which value and momentum both do badly moves many of them together. We cluster by date, which allows arbitrary correlation within a month. Clustering by signal would allow arbitrary correlation within a signal over time, which is the wrong axis here <span class="citation" data-cites="petersen2009">(<a href="#ref-petersen2009" role="doc-biblioref">Petersen 2009</a>)</span>. With 1,188 months the cluster count is large enough for the asymptotics to be reliable.</p>
+<p>Two long-short portfolios in the same month are not independent draws. They are built from the same stocks in the same market, and a month in which value and momentum both do badly moves many of them together. We cluster by date, which allows arbitrary correlation within a month. Clustering by signal would allow arbitrary correlation within a signal over time, which is the wrong axis here. With 1,188 months the cluster count is large enough for the asymptotics to be reliable.</p>
 <p>Let <span class="math inline">\(g = 1,\dots,G\)</span> index months, <span class="math inline">\(\tilde X_g\)</span> the rows of the demeaned design matrix in month <span class="math inline">\(g\)</span> and <span class="math inline">\(\hat u_g\)</span> the residuals there. The covariance estimator is</p>
 <p><span id="eq-sandwich"><span class="math display">\[
 \widehat{\mathrm{Var}}(\hat\beta)
@@ -2854,7 +2854,7 @@ Table 3: Testing <span class="math inline">\(\beta_2 = \beta_1\)</span> on the 
 </div>
 <p>The incremental effect of publication, over and above the decline that had already happened by the time the original sample ended, is not significant at the 5 percent level (|t| = 1.67 against a critical value of 1.96). The estimated correlation between <span class="math inline">\(\hat\beta_1\)</span> and <span class="math inline">\(\hat\beta_2\)</span> is 0.33, so the difference is less precisely estimated than <span class="math inline">\(\hat\beta_2\)</span> alone.</p>
 <p>The point estimates are consistent with publication being the operative channel. The data do not support that reading at conventional levels, and the three-window design does not separate the arbitrage channel from the selection channel in this universe. What the data do support: the post-publication decline is precisely estimated, the post-sample decline is not, and the difference between them is too imprecise to claim.</p>
-<p>A second limitation concerns calendar time. Publication years in this universe cluster between the early 1990s and the mid-2010s, so for most signals “after publication” also means “after about 2001”. <span class="citation" data-cites="chordia2014">Chordia, Subrahmanyam, and Tong (<a href="#ref-chordia2014" role="doc-biblioref">2014</a>)</span> document a decline in anomaly returns across the board after decimalization, with growth in hedge fund assets, short interest and turnover as the drivers. A specification with calendar-time fixed effects separates the two, and with staggered publication dates it is identified from the timing differences across signals. The next subsection runs it, with an estimator built for staggered dates.</p>
+<p>A second limitation concerns calendar time. Publication years in this universe cluster between the early 1990s and the mid-2010s, so for most signals “after publication” also means “after about 2001”, and anomaly returns fell across the board after decimalization, as hedge fund assets, short interest and turnover grew. A specification with calendar-time fixed effects separates the two, and with staggered publication dates it is identified from the timing differences across signals. The next subsection runs it, with an estimator built for staggered dates.</p>
 </section>
 <section id="sec-sunabraham" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="sec-sunabraham"><span class="header-section-number">4.4</span> A cohort-robust estimate</h2>
@@ -3009,7 +3009,7 @@ Figure 3: Event-time coefficients for the main cutoff, with 95 percent bands. G
 <p>The pull (<code>03_crsp_pull.py</code>) and the rebuild (<code>04_build_anomalies.py</code>) need a WRDS subscription. This section reads the committed result files and needs nothing.</p>
 <section id="portfolio-construction" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="portfolio-construction"><span class="header-section-number">5.1</span> Portfolio construction</h2>
-<p>At each formation month <span class="math inline">\(m\)</span> the cross-section is sorted on the signal and cut into <span class="math inline">\(n = 1/q\)</span> buckets, where <span class="math inline">\(q\)</span> comes from <code>SignalDoc</code>: <span class="math inline">\(q = 0.5\)</span> for <code>Size</code>, because <span class="citation" data-cites="banz1981">Banz (<a href="#ref-banz1981" role="doc-biblioref">1981</a>)</span> splits the market in two, and <span class="math inline">\(q = 0.1\)</span> for <code>Mom12m</code>. For a bucket <span class="math inline">\(B_m\)</span> and a horizon <span class="math inline">\(h\)</span>,</p>
+<p>At each formation month <span class="math inline">\(m\)</span> the cross-section is sorted on the signal and cut into <span class="math inline">\(n = 1/q\)</span> buckets, where <span class="math inline">\(q\)</span> comes from <code>SignalDoc</code>: <span class="math inline">\(q = 0.5\)</span> for <code>Size</code>, because the original Size paper splits the market in two, and <span class="math inline">\(q = 0.1\)</span> for <code>Mom12m</code>. For a bucket <span class="math inline">\(B_m\)</span> and a horizon <span class="math inline">\(h\)</span>,</p>
 <p><span class="math display">\[
 \bar r^{\,B}_{m,h} \;=\;
 \frac{\sum_{i \in B_m} w_{i,m}\, r_{i,\,m+h}}{\sum_{i \in B_m} w_{i,m}} ,
@@ -3018,7 +3018,7 @@ Figure 3: Event-time coefficients for the main cutoff, with 95 percent bands. G
 \Bigl( \bar r^{\,\mathrm{top}}_{m,h} - \bar r^{\,\mathrm{bot}}_{m,h} \Bigr),
 \]</span></p>
 <p>with <span class="math inline">\(w_{i,m} = 1\)</span> for equal weighting and <span class="math inline">\(w_{i,m} = \mathrm{mthcap}_{i,m}\)</span> for value weighting, and <span class="math inline">\(s = \pm 1\)</span> the sign from <code>SignalDoc</code>. For <code>Size</code> the sign is <span class="math inline">\(-1\)</span>: the anomaly is small minus big, and reversing it produces a significant result with the wrong label.</p>
-<p><code>Portfolio Period</code> is a holding period with overlapping cohorts <span class="citation" data-cites="jegadeesh1993">(<a href="#ref-jegadeesh1993" role="doc-biblioref">Jegadeesh and Titman 1993</a>)</span>. The return booked in calendar month <span class="math inline">\(c\)</span> averages the cohorts formed at <span class="math inline">\(c-1, \dots, c-H\)</span>,</p>
+<p><code>Portfolio Period</code> is a holding period with overlapping cohorts. The return booked in calendar month <span class="math inline">\(c\)</span> averages the cohorts formed at <span class="math inline">\(c-1, \dots, c-H\)</span>,</p>
 <p><span id="eq-cohorts"><span class="math display">\[
 \mathrm{LS}_{c} \;=\; \frac{1}{H}\sum_{h=1}^{H} \mathrm{LS}^{(h)}_{\,c-h} .
 \tag{4}\]</span></span></p>
@@ -3249,12 +3249,12 @@ Table 6: The eight months that carry the momentum difference.
 </figure>
 </div>
 </div>
-<p>All eight fall between 1931 and 1943, in the momentum crashes and rebounds of the Depression and the war years, when past losers surge and the extreme deciles turn over violently <span class="citation" data-cites="daniel2016">(<a href="#ref-daniel2016" role="doc-biblioref">Daniel and Moskowitz 2016</a>)</span>. September 1939 is the rebound at the outbreak of war, and the 1932 and 1933 months are the largest momentum reversals on record. The post-war crash months rank lower: December 2008 is 14th by absolute gap and March 2009 is 17th. In months like these a single imputed price, or one stock that delists inside a holding period, moves a bucket mean by percentage points, and two implementations of a decile sort part company. <span class="citation" data-cites="shumway1997">Shumway (<a href="#ref-shumway1997" role="doc-biblioref">1997</a>)</span> is the classic statement of how much the treatment of disappearing stocks matters.</p>
+<p>All eight fall between 1931 and 1943, in the momentum crashes and rebounds of the Depression and the war years, when past losers surge and the extreme deciles turn over violently. September 1939 is the rebound at the outbreak of war, and the 1932 and 1933 months are the largest momentum reversals on record. The post-war crash months rank lower: December 2008 is 14th by absolute gap and March 2009 is 17th. In months like these a single imputed price, or one stock that delists inside a holding period, moves a bucket mean by percentage points, and two implementations of a decile sort part company.</p>
 <p>We tried no screen variants. The remaining 0.107 percent a month could be closed by searching filter combinations until the rebuilt series matched the published one. That would be fitting the replication to its target, and it is the behaviour this paper sets out to measure. One signal reproduces exactly; the other reproduces to within sampling error.</p>
 </section>
 <section id="sec-skip" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="sec-skip"><span class="header-section-number">5.4</span> A definition error that correlation did not catch</h2>
-<p><code>SignalDoc</code> defines <code>Mom12m</code> over “months t-12 and t-1”. Month <span class="math inline">\(t\)</span> is excluded, which is the <span class="math inline">\(k = 1\)</span> in <a href="#eq-mom" class="quarto-xref">Equation 5</a>. Our first implementation used <span class="math inline">\(m-11,\dots,m\)</span>, which pulls short-term reversal <span class="citation" data-cites="jegadeesh1990">(<a href="#ref-jegadeesh1990" role="doc-biblioref">Jegadeesh 1990</a>)</span> into a momentum signal. Last month’s return is negatively autocorrelated, so including it adds an effect of the opposite sign.</p>
+<p><code>SignalDoc</code> defines <code>Mom12m</code> over “months t-12 and t-1”. Month <span class="math inline">\(t\)</span> is excluded, which is the <span class="math inline">\(k = 1\)</span> in <a href="#eq-mom" class="quarto-xref">Equation 5</a>. Our first implementation used <span class="math inline">\(m-11,\dots,m\)</span>, which pulls short-term reversal into a momentum signal. Last month’s return is negatively autocorrelated, so including it adds an effect of the opposite sign.</p>
 <div id="skip" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>code</summary>
@@ -3315,12 +3315,12 @@ Table 6: The eight months that carry the momentum difference.
 </section>
 <section id="models-and-validation" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="models-and-validation"><span class="header-section-number">6.2</span> Models and validation</h2>
-<p>Two benchmarks fit nothing: a forecast of zero, and the signal’s own historical mean return. Against them we fit a linear regression, an elastic net, gradient boosted trees and a neural network with one hidden layer of 16 units, all in scikit-learn <span class="citation" data-cites="pedregosa2011">(<a href="#ref-pedregosa2011" role="doc-biblioref">Pedregosa et al. 2011</a>)</span>. The design follows <span class="citation" data-cites="gu2020">Gu, Kelly, and Xiu (<a href="#ref-gu2020" role="doc-biblioref">2020</a>)</span>: an expanding window with one refit per calendar year, test years 1995 to 2024; hyperparameters chosen on the last eight years of each training sample, after which the model is refit on the whole sample; and out-of-sample <span class="math inline">\(R^2\)</span> measured against a zero forecast. Time is kept by the target month. A test year collects the forecasts whose target month falls in that year, every row used to fit or tune the model for it has a target month before January of that year, and the code checks that boundary at each refit. The out-of-sample <span class="math inline">\(R^2\)</span> is</p>
+<p>Two benchmarks fit nothing: a forecast of zero, and the signal’s own historical mean return. Against them we fit a linear regression, an elastic net, gradient boosted trees and a neural network with one hidden layer of 16 units, all in scikit-learn. The design follows <span class="citation" data-cites="gu2020">Gu, Kelly, and Xiu (<a href="#ref-gu2020" role="doc-biblioref">2020</a>)</span>: an expanding window with one refit per calendar year, test years 1995 to 2024; hyperparameters chosen on the last eight years of each training sample, after which the model is refit on the whole sample; and out-of-sample <span class="math inline">\(R^2\)</span> measured against a zero forecast. Time is kept by the target month. A test year collects the forecasts whose target month falls in that year, every row used to fit or tune the model for it has a target month before January of that year, and the code checks that boundary at each refit. The out-of-sample <span class="math inline">\(R^2\)</span> is</p>
 <p><span class="math display">\[
 R^2_{\mathrm{oos}} \;=\; 1 - \frac{\sum_{i,t}\bigl(r_{i,t+1} - \hat r_{i,t+1}\bigr)^2}
                                {\sum_{i,t} r_{i,t+1}^{2}} .
 \]</span></p>
-<p>We also report <span class="math inline">\(R^2\)</span> against the own-mean benchmark, which is the harder test. The tuning grids are small on purpose: nine settings for the elastic net, four for the trees with the number of trees chosen on the validation sample, two for the network with three random restarts averaged. Every setting tried is in <code>output/ml_tuning.csv</code>, 450 rows in all. Forecast accuracy is compared with the <span class="citation" data-cites="diebold1995">Diebold and Mariano (<a href="#ref-diebold1995" role="doc-biblioref">1995</a>)</span> test on the monthly average loss differential across signals, with a <span class="citation" data-cites="newey1987">Newey and West (<a href="#ref-newey1987" role="doc-biblioref">1987</a>)</span> variance at twelve lags.</p>
+<p>We also report <span class="math inline">\(R^2\)</span> against the own-mean benchmark, which is the harder test. The tuning grids are small on purpose: nine settings for the elastic net, four for the trees with the number of trees chosen on the validation sample, two for the network with three random restarts averaged. Every setting tried is in <code>output/ml_tuning.csv</code>, 450 rows in all. Forecast accuracy is compared with the Diebold-Mariano test on the monthly average loss differential across signals, with a Newey-West variance at twelve lags.</p>
 </section>
 <section id="results" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="results"><span class="header-section-number">6.3</span> Results</h2>
@@ -3754,7 +3754,7 @@ Figure 7: Cumulative value of one dollar in the top fifth of published signals,
 </section>
 <section id="models" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="models"><span class="header-section-number">7.2</span> Models</h2>
-<p>The models are those of <span class="citation" data-cites="gu2020">Gu, Kelly, and Xiu (<a href="#ref-gu2020" role="doc-biblioref">2020</a>)</span>, in the same spirit of small grids: a Huber regression on all features, an elastic net, principal-component and partial-least-squares regressions, gradient boosted trees <span class="citation" data-cites="ke2017">(<a href="#ref-ke2017" role="doc-biblioref">Ke et al. 2017</a>)</span>, and feed-forward networks with one, two and three hidden layers of 32, 16 and 8 units, each an average over five seeds. The trees are fitted twice, once with squared loss and once with a Huber loss, because the two disagree in a way the reader should see: the Huber-loss trees centre their forecasts below the realised mean, which gives them a negative <span class="math inline">\(R^2\)</span> against a zero forecast and, at the same time, the highest rank correlation with realised returns of any model. Both are reported. Every setting tried is in <code>output/stage1_tuning.csv</code>, 540 rows.</p>
+<p>The models are those of <span class="citation" data-cites="gu2020">Gu, Kelly, and Xiu (<a href="#ref-gu2020" role="doc-biblioref">2020</a>)</span>, in the same spirit of small grids: a Huber regression on all features, an elastic net, principal-component and partial-least-squares regressions, gradient boosted trees in LightGBM, and feed-forward networks with one, two and three hidden layers of 32, 16 and 8 units, each an average over five seeds. The trees are fitted twice, once with squared loss and once with a Huber loss, because the two disagree in a way the reader should see: the Huber-loss trees centre their forecasts below the realised mean, which gives them a negative <span class="math inline">\(R^2\)</span> against a zero forecast and, at the same time, the highest rank correlation with realised returns of any model. Both are reported. Every setting tried is in <code>output/stage1_tuning.csv</code>, 540 rows.</p>
 </section>
 <section id="forecast-accuracy" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="forecast-accuracy"><span class="header-section-number">7.3</span> Forecast accuracy</h2>
@@ -3981,7 +3981,7 @@ Table 11: Rank IC: the monthly Spearman correlation between forecast and realis
 <section id="portfolios-and-the-cost-of-trading-them" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="portfolios-and-the-cost-of-trading-them"><span class="header-section-number">7.4</span> Portfolios and the cost of trading them</h2>
 <p>Each month the stocks are sorted into deciles on the forecast, the top decile is held long and the bottom decile short, equal- or value-weighted, with and without the micro and nano groups. Turnover is half the sum of absolute weight changes, and each traded dollar is charged half a spread.</p>
-<p>The second decision is which spread. The first pass charged half of the <span class="citation" data-cites="corwin2012">Corwin and Schultz (<a href="#ref-corwin2012" role="doc-biblioref">2012</a>)</span> estimate that comes with the panel, averaged over 21 days. The traded-weighted spread it implied in a value-weighted book was about one percent, which is too high after 2001 for stocks above the NYSE 20th size percentile, and the estimate is noisy and floored at zero, which pushes its mean up. The cost measure in this section is therefore the month’s mean closing quoted spread from the CRSP daily file, <span class="math inline">\((\text{ask} - \text{bid}) / \text{midpoint}\)</span> on days with a positive quote, which <span class="citation" data-cites="chung2014">Chung and Zhang (<a href="#ref-chung2014" role="doc-biblioref">2014</a>)</span> show tracks TAQ effective spreads closely; for liquid stocks it is itself an upper bound, since trades print inside the quote. A quoted spread exists for 99.1 percent of the test stock-months (between 98.7 and 99.2 percent across the size groups) and prices at least 94 percent of traded weight in every book; the Corwin-Schultz estimate fills the gap. Corwin-Schultz is also reported as a bound: for every size group outside nano it is above the quoted spread, by a factor of about ten at the mega-cap median, so the net Sharpe ratio under it is a conservative reading for a value-weighted book. In the nano group it is below the quoted spread, so it is not a bound there. The <span class="citation" data-cites="abdi2017">Abdi and Ranaldo (<a href="#ref-abdi2017" role="doc-biblioref">2017</a>)</span> estimate from daily high, low and close is a third reading that needs no quotes.</p>
+<p>The second decision is which spread. The first pass charged half of the <span class="citation" data-cites="corwin2012">Corwin and Schultz (<a href="#ref-corwin2012" role="doc-biblioref">2012</a>)</span> estimate that comes with the panel, averaged over 21 days. The traded-weighted spread it implied in a value-weighted book was about one percent, which is too high after 2001 for stocks above the NYSE 20th size percentile, and the estimate is noisy and floored at zero, which pushes its mean up. The cost measure in this section is therefore the month’s mean closing quoted spread from the CRSP daily file, <span class="math inline">\((\text{ask} - \text{bid}) / \text{midpoint}\)</span> on days with a positive quote, which tracks TAQ effective spreads closely; for liquid stocks it is itself an upper bound, since trades print inside the quote. A quoted spread exists for 99.1 percent of the test stock-months (between 98.7 and 99.2 percent across the size groups) and prices at least 94 percent of traded weight in every book; the Corwin-Schultz estimate fills the gap. Corwin-Schultz is also reported as a bound: for every size group outside nano it is above the quoted spread, by a factor of about ten at the mega-cap median, so the net Sharpe ratio under it is a conservative reading for a value-weighted book. In the nano group it is below the quoted spread, so it is not a bound there. The Abdi-Ranaldo estimate from daily high, low and close is a third reading that needs no quotes.</p>
 <div class="cell" data-execution_count="40">
 <div id="tbl-s1-spreads" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="40">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -4636,7 +4636,7 @@ Table 14: Full minus public, by book. Mean monthly difference in gross long-sho
 \mathrm{imp}_{c,y} \;=\; a_c + d_y + b\,\mathrm{post}_{c,y} + e_{c,y},
 \qquad \mathrm{post}_{c,y} = \mathbf{1}[\,y \ge \text{pub}_c\,].
 \]</span></p>
-<p>Characteristic effects <span class="math inline">\(a_c\)</span> absorb how useful a characteristic is on average, year effects <span class="math inline">\(d_y\)</span> absorb anything that moves every importance in a year, and <span class="math inline">\(b\)</span> is identified from the 132 characteristics whose publication year falls inside the test window. Importance enters in units of mean squared error scaled by <span class="math inline">\(10^4\)</span> and as a share of the year’s total positive importance. A second specification replaces post with event-time bins, the five years before publication being the reference. Standard errors are clustered by characteristic and by year. The two-way covariance of <span class="citation" data-cites="cameron2011">Cameron, Gelbach, and Miller (<a href="#ref-cameron2011" role="doc-biblioref">2011</a>)</span> is not positive semi-definite in general, and for the binned specification here it was not; where that happens the within-cell term is not subtracted, which is conservative, and the output records it. An earlier draft set the negative eigenvalues of the matrix to zero instead. That moved the standard error of the same coefficient by a factor of four depending on how many nuisance columns the matrix carried, so the rule was changed, after the first results had been seen, and <code>output/stage1_eventtime.csv</code> keeps both standard errors so the two can be compared.</p>
+<p>Characteristic effects <span class="math inline">\(a_c\)</span> absorb how useful a characteristic is on average, year effects <span class="math inline">\(d_y\)</span> absorb anything that moves every importance in a year, and <span class="math inline">\(b\)</span> is identified from the 132 characteristics whose publication year falls inside the test window. Importance enters in units of mean squared error scaled by <span class="math inline">\(10^4\)</span> and as a share of the year’s total positive importance. A second specification replaces post with event-time bins, the five years before publication being the reference. Standard errors are clustered by characteristic and by year. The two-way clustered covariance is not positive semi-definite in general, and for the binned specification here it was not; where that happens the within-cell term is not subtracted, which is conservative, and the output records it. An earlier draft set the negative eigenvalues of the matrix to zero instead. That moved the standard error of the same coefficient by a factor of four depending on how many nuisance columns the matrix carried, so the rule was changed, after the first results had been seen, and <code>output/stage1_eventtime.csv</code> keeps both standard errors so the two can be compared.</p>
 <p>Permutation importance in a linear model is about <span class="math inline">\(2\beta\,\mathrm{Cov}(y - \text{rest}, x)\)</span> on the test rows. It rises when the model leans harder on the characteristic and when the characteristic still covaries with the return out of sample, and the two can be separated. The same design is run on two more outcomes saved beside the forecasts: the Huber regression’s slope on each characteristic, and the characteristic’s own monthly Spearman correlation with the realised return over the test year.</p>
 <div class="cell" data-execution_count="45">
 <div id="tbl-s1-event" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="45">
@@ -4930,7 +4930,7 @@ Figure 9: Huber importance share in event time, main cutoff, with 95 percent ba
 <h1 data-number="8"><span class="header-section-number">8</span> What the design cannot do, and what comes next</h1>
 <section id="calendar-time-and-staggered-treatment" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="calendar-time-and-staggered-treatment"><span class="header-section-number">8.1</span> Calendar time and staggered treatment</h2>
-<p>Publication arrives at a different date for every signal, so <a href="#eq-main" class="quarto-xref">Equation 1</a> is a two-way fixed effects regression with staggered adoption. <span class="citation" data-cites="goodmanbacon2021">Goodman-Bacon (<a href="#ref-goodmanbacon2021" role="doc-biblioref">2021</a>)</span> shows that such an estimator is a weighted average of all possible two-group comparisons, including comparisons that use already-published signals as controls for later-published ones. When the effect varies across signals or evolves over time, and decay that continues for years after publication is an effect that evolves, those comparisons enter with the wrong sign. <a href="#sec-sunabraham" class="quarto-xref">Section 4.4</a> runs the <span class="citation" data-cites="sun2021">Sun and Abraham (<a href="#ref-sun2021" role="doc-biblioref">2021</a>)</span> estimator, which uses only not-yet-published signals as controls and absorbs the calendar-time decline with month effects, and it takes the post-publication coefficient to zero against the five years before publication. The price is the window: with no never-published signal the last decade of data has no control and drops out. A stacked regression with one clean window per cohort <span class="citation" data-cites="cengiz2019">(<a href="#ref-cengiz2019" role="doc-biblioref">Cengiz et al. 2019</a>)</span>, and the <span class="citation" data-cites="callaway2021">Callaway and Sant’Anna (<a href="#ref-callaway2021" role="doc-biblioref">2021</a>)</span> estimator with not-yet-published signals as controls, are the remaining checks.</p>
+<p>Publication arrives at a different date for every signal, so <a href="#eq-main" class="quarto-xref">Equation 1</a> is a two-way fixed effects regression with staggered adoption. <span class="citation" data-cites="goodmanbacon2021">Goodman-Bacon (<a href="#ref-goodmanbacon2021" role="doc-biblioref">2021</a>)</span> shows that such an estimator is a weighted average of all possible two-group comparisons, including comparisons that use already-published signals as controls for later-published ones. When the effect varies across signals or evolves over time, and decay that continues for years after publication is an effect that evolves, those comparisons enter with the wrong sign. <a href="#sec-sunabraham" class="quarto-xref">Section 4.4</a> runs the <span class="citation" data-cites="sun2021">Sun and Abraham (<a href="#ref-sun2021" role="doc-biblioref">2021</a>)</span> estimator, which uses only not-yet-published signals as controls and absorbs the calendar-time decline with month effects, and it takes the post-publication coefficient to zero against the five years before publication. The price is the window: with no never-published signal the last decade of data has no control and drops out. A stacked regression with one clean window per cohort, and the Callaway-Sant’Anna estimator with not-yet-published signals as controls, are the remaining checks.</p>
 <p>Regression discontinuity does not apply. It needs a running variable with a cutoff and units that cannot manipulate their position around it. Here the running variable would be calendar time, the cutoff is anticipated, since working papers circulate for years before a journal issue appears, and authors have some control over timing. Anticipation alone pushes part of the decay before the event and biases the estimate toward zero, so the post-publication decline measured here is a lower bound on the true one.</p>
 </section>
 <section id="how-fast-and-to-what-floor" class="level2" data-number="8.2">
@@ -4946,7 +4946,7 @@ Figure 9: Huber importance share in event time, main cutoff, with 95 percent ba
 r_t = \alpha_t + \varepsilon_t, \qquad
 \alpha_t = \phi_i + \rho_i(\alpha_{t-1} - \phi_i) + \eta_t ,
 \]</span></p>
-<p>estimated by the Kalman filter and maximum likelihood <span class="citation" data-cites="durbin2012">(<a href="#ref-durbin2012" role="doc-biblioref">Durbin and Koopman 2012</a>)</span>, which returns the floor and the half-life <span class="math inline">\(\ln 2 / (-\ln \rho_i)\)</span> with standard errors from one estimation.</p>
+<p>estimated by the Kalman filter and maximum likelihood, which returns the floor and the half-life <span class="math inline">\(\ln 2 / (-\ln \rho_i)\)</span> with standard errors from one estimation.</p>
 </section>
 <section id="who-dies-fast" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="who-dies-fast"><span class="header-section-number">8.3</span> Who dies fast</h2>
@@ -4956,7 +4956,7 @@ r_t = \alpha_t + \varepsilon_t, \qquad
 <h2 data-number="8.4" class="anchored" data-anchor-id="open-items"><span class="header-section-number">8.4</span> Open items</h2>
 <ul>
 <li>Re-run on the <span class="citation" data-cites="mclean2016">McLean and Pontiff (<a href="#ref-mclean2016" role="doc-biblioref">2016</a>)</span> 97 to see whether the weaker channel separation is a composition effect.</li>
-<li>The <span class="citation" data-cites="callaway2021">Callaway and Sant’Anna (<a href="#ref-callaway2021" role="doc-biblioref">2021</a>)</span> estimator and a stacked regression beside the <span class="citation" data-cites="sun2021">Sun and Abraham (<a href="#ref-sun2021" role="doc-biblioref">2021</a>)</span> estimate of <a href="#sec-sunabraham" class="quarto-xref">Section 4.4</a>.</li>
+<li>The Callaway-Sant’Anna estimator and a stacked regression beside the <span class="citation" data-cites="sun2021">Sun and Abraham (<a href="#ref-sun2021" role="doc-biblioref">2021</a>)</span> estimate of <a href="#sec-sunabraham" class="quarto-xref">Section 4.4</a>.</li>
 <li>Gross profitability as a third rebuilt signal; it needs Compustat and the CCM link.</li>
 </ul>
 <ul>
@@ -5001,53 +5001,17 @@ r_t = \alpha_t + \varepsilon_t, \qquad
 <section id="references" class="level1 unnumbered">
 <h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
-<div id="ref-abdi2017" class="csl-entry" role="listitem">
-Abdi, Farshid, and Angelo Ranaldo. 2017. <span>“A Simple Estimation of Bid-Ask Spreads from Daily Close, High, and Low Prices.”</span> <em>Review of Financial Studies</em> 30 (12): 4437–80.
-</div>
-<div id="ref-banz1981" class="csl-entry" role="listitem">
-Banz, Rolf W. 1981. <span>“The Relationship Between Return and Market Value of Common Stocks.”</span> <em>Journal of Financial Economics</em> 9 (1): 3–18.
-</div>
-<div id="ref-callaway2021" class="csl-entry" role="listitem">
-Callaway, Brantly, and Pedro H. C. Sant’Anna. 2021. <span>“Difference-in-Differences with Multiple Time Periods.”</span> <em>Journal of Econometrics</em> 225 (2): 200–230.
-</div>
-<div id="ref-cameron2011" class="csl-entry" role="listitem">
-Cameron, A. Colin, Jonah B. Gelbach, and Douglas L. Miller. 2011. <span>“Robust Inference with Multiway Clustering.”</span> <em>Journal of Business and Economic Statistics</em> 29 (2): 238–49.
-</div>
-<div id="ref-cengiz2019" class="csl-entry" role="listitem">
-Cengiz, Doruk, Arindrajit Dube, Attila Lindner, and Ben Zipperer. 2019. <span>“The Effect of Minimum Wages on Low-Wage Jobs.”</span> <em>Quarterly Journal of Economics</em> 134 (3): 1405–54.
-</div>
 <div id="ref-chen2023" class="csl-entry" role="listitem">
 Chen, Andrew Y., and Mihail Velikov. 2023. <span>“Zeroing in on the Expected Returns of Anomalies.”</span> <em>Journal of Financial and Quantitative Analysis</em> 58 (3): 968–1004.
 </div>
 <div id="ref-chen2022" class="csl-entry" role="listitem">
 Chen, Andrew Y., and Tom Zimmermann. 2022. <span>“Open Source Cross-Sectional Asset Pricing.”</span> <em>Critical Finance Review</em> 11 (2): 207–64.
 </div>
-<div id="ref-chordia2014" class="csl-entry" role="listitem">
-Chordia, Tarun, Avanidhar Subrahmanyam, and Qing Tong. 2014. <span>“Have Capital Market Anomalies Attenuated in the Recent Era of High Liquidity and Trading Activity?”</span> <em>Journal of Accounting and Economics</em> 58 (1): 41–58.
-</div>
-<div id="ref-chung2014" class="csl-entry" role="listitem">
-Chung, Kee H., and Hao Zhang. 2014. <span>“A Simple Approximation of Intraday Spreads Using Daily Data.”</span> <em>Journal of Financial Markets</em> 17: 94–120.
-</div>
 <div id="ref-corwin2012" class="csl-entry" role="listitem">
 Corwin, Shane A., and Paul Schultz. 2012. <span>“A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices.”</span> <em>Journal of Finance</em> 67 (2): 719–60.
 </div>
-<div id="ref-daniel2016" class="csl-entry" role="listitem">
-Daniel, Kent, and Tobias J. Moskowitz. 2016. <span>“Momentum Crashes.”</span> <em>Journal of Financial Economics</em> 122 (2): 221–47.
-</div>
-<div id="ref-diebold1995" class="csl-entry" role="listitem">
-Diebold, Francis X., and Roberto S. Mariano. 1995. <span>“Comparing Predictive Accuracy.”</span> <em>Journal of Business and Economic Statistics</em> 13 (3): 253–63.
-</div>
-<div id="ref-durbin2012" class="csl-entry" role="listitem">
-Durbin, James, and Siem Jan Koopman. 2012. <em>Time Series Analysis by State Space Methods</em>. 2nd ed. Oxford University Press.
-</div>
 <div id="ref-falck2022" class="csl-entry" role="listitem">
 Falck, Antoine, Adam Rej, and David Thesmar. 2022. <span>“When Do Systematic Strategies Decay?”</span> <em>Quantitative Finance</em> 22 (11): 1955–69.
-</div>
-<div id="ref-frisch1933" class="csl-entry" role="listitem">
-Frisch, Ragnar, and Frederick V. Waugh. 1933. <span>“Partial Time Regressions as Compared with Individual Trends.”</span> <em>Econometrica</em> 1 (4): 387–401.
-</div>
-<div id="ref-garleanu2013" class="csl-entry" role="listitem">
-Gârleanu, Nicolae, and Lasse Heje Pedersen. 2013. <span>“Dynamic Trading with Predictable Returns and Transaction Costs.”</span> <em>Journal of Finance</em> 68 (6): 2309–40.
 </div>
 <div id="ref-goodmanbacon2021" class="csl-entry" role="listitem">
 Goodman-Bacon, Andrew. 2021. <span>“Difference-in-Differences with Variation in Treatment Timing.”</span> <em>Journal of Econometrics</em> 225 (2): 254–77.
@@ -5061,41 +5025,14 @@ Gu, Shihao, Bryan Kelly, and Dacheng Xiu. 2020. <span>“Empirical Asset Pricing
 <div id="ref-jacobs2020" class="csl-entry" role="listitem">
 Jacobs, Heiko, and Sebastian Müller. 2020. <span>“Anomalies Across the Globe: Once Public, No Longer Existent?”</span> <em>Journal of Financial Economics</em> 135 (1): 213–30.
 </div>
-<div id="ref-jegadeesh1990" class="csl-entry" role="listitem">
-Jegadeesh, Narasimhan. 1990. <span>“Evidence of Predictable Behavior of Security Returns.”</span> <em>Journal of Finance</em> 45 (3): 881–98.
-</div>
-<div id="ref-jegadeesh1993" class="csl-entry" role="listitem">
-Jegadeesh, Narasimhan, and Sheridan Titman. 1993. <span>“Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency.”</span> <em>Journal of Finance</em> 48 (1): 65–91.
-</div>
 <div id="ref-jensen2023" class="csl-entry" role="listitem">
 Jensen, Theis Ingerslev, Bryan Kelly, and Lasse Heje Pedersen. 2023. <span>“Is There a Replication Crisis in Finance?”</span> <em>Journal of Finance</em> 78 (5): 2465–2518.
-</div>
-<div id="ref-ke2017" class="csl-entry" role="listitem">
-Ke, Guolin, Qi Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei Ye, and Tie-Yan Liu. 2017. <span>“<span>LightGBM</span>: A Highly Efficient Gradient Boosting Decision Tree.”</span> <em>Advances in Neural Information Processing Systems</em> 30: 3146–54.
 </div>
 <div id="ref-ledoit2008" class="csl-entry" role="listitem">
 Ledoit, Oliver, and Michael Wolf. 2008. <span>“Robust Performance Hypothesis Testing with the Sharpe Ratio.”</span> <em>Journal of Empirical Finance</em> 15 (5): 850–59.
 </div>
-<div id="ref-lovell1963" class="csl-entry" role="listitem">
-Lovell, Michael C. 1963. <span>“Seasonal Adjustment of Economic Time Series and Multiple Regression Analysis.”</span> <em>Journal of the American Statistical Association</em> 58 (304): 993–1010.
-</div>
 <div id="ref-mclean2016" class="csl-entry" role="listitem">
 McLean, R. David, and Jeffrey Pontiff. 2016. <span>“Does Academic Research Destroy Stock Return Predictability?”</span> <em>Journal of Finance</em> 71 (1): 5–32.
-</div>
-<div id="ref-newey1987" class="csl-entry" role="listitem">
-Newey, Whitney K., and Kenneth D. West. 1987. <span>“A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix.”</span> <em>Econometrica</em> 55 (3): 703–8.
-</div>
-<div id="ref-pedregosa2011" class="csl-entry" role="listitem">
-Pedregosa, Fabian, Gaël Varoquaux, Alexandre Gramfort, Vincent Michel, Bertrand Thirion, Olivier Grisel, Mathieu Blondel, et al. 2011. <span>“Scikit-Learn: Machine Learning in <span>Python</span>.”</span> <em>Journal of Machine Learning Research</em> 12: 2825–30.
-</div>
-<div id="ref-petersen2009" class="csl-entry" role="listitem">
-Petersen, Mitchell A. 2009. <span>“Estimating Standard Errors in Finance Panel Data Sets: Comparing Approaches.”</span> <em>Review of Financial Studies</em> 22 (1): 435–80.
-</div>
-<div id="ref-shleifer1997" class="csl-entry" role="listitem">
-Shleifer, Andrei, and Robert W. Vishny. 1997. <span>“The Limits of Arbitrage.”</span> <em>Journal of Finance</em> 52 (1): 35–55.
-</div>
-<div id="ref-shumway1997" class="csl-entry" role="listitem">
-Shumway, Tyler. 1997. <span>“The Delisting Bias in <span>CRSP</span> Data.”</span> <em>Journal of Finance</em> 52 (1): 327–40.
 </div>
 <div id="ref-sun2021" class="csl-entry" role="listitem">
 Sun, Liyang, and Sarah Abraham. 2021. <span>“Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects.”</span> <em>Journal of Econometrics</em> 225 (2): 175–99.
