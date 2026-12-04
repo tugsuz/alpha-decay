@@ -13,6 +13,7 @@ __pycache__/
 # the WRDS data.
 output/*
 !output/fig02_decay.png
+!output/anim_decay.gif
 !output/result1_summary.txt
 !output/result1_windows.csv
 !output/result1_sunabraham.csv

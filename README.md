@@ -16,6 +16,8 @@ sample to 0.329% after publication, a 45% decline. The median signal loses 53%. 
 and Pontiff (2016) reported 58% on 97 anomalies; this is that number recomputed on a
 universe twice the size and a decade more data.
 
+![Each dot is one signal: the distribution of mean returns shifts down from the paper's own sample to the years after publication](output/anim_decay.gif)
+
 ![three-window decay](output/fig02_decay.png)
 
 **What the design does not identify.** A panel regression with signal fixed effects and
@@ -103,6 +105,7 @@ and `mthcap` should be used in place of `abs(prc) * shrout`.
 
 ```bash
 python 02_decay_panel.py        # three-window decay, panel regression, Sun-Abraham event study; under a minute
+python 10_decay_animation.py    # the moving dot plot at the top of the page, from the three-window table
 python 05_ml_panel.py           # the forecasting section; about ten minutes
 python 05_ml_panel.py figures   # redraw its figures from the saved outputs
 

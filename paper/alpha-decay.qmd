@@ -12,6 +12,10 @@ when the document is rendered, from the two public Chen and Zimmermann files or 
 files written by the scripts in the repository.
 :::
 
+::: {.content-visible when-format="html"}
+![Each dot is one of the 189 signals, placed by its mean monthly long-short return. The dots move from the publishing paper's own sample, to the years between that sample and publication, to the years after publication.](../output/anim_decay.gif){fig-alt="A dot plot of 189 signals that shifts to the left across three windows: the mean falls from 0.603 to 0.437 to 0.329 percent per month."}
+:::
+
 ```{python}
 #| label: setup
 #| code-fold: true
