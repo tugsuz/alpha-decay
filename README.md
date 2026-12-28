@@ -81,6 +81,9 @@ was scored, and the paper says so.
 
 ![Huber model around publication](output/fig07_decomposition.png)
 
+A later project, [Too good to trade](https://github.com/tugsuz/too-good-to-trade), looks for
+look-ahead in the backtest of a language model.
+
 ## Data
 
 Two public files from the Chen and Zimmermann Open Source Asset Pricing dataset
